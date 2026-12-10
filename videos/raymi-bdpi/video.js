@@ -1,4 +1,4 @@
-// Video 3 · Raymi, el asistente virtual de la BDPI, ya en funcionamiento (16:9, línea gráfica del Ministerio de Cultura)
+// Video 3 · Raymi, el asistente virtual de la BDPI (próximamente) (16:9, línea gráfica del Ministerio de Cultura)
 // Fuente: presentación 'Herramientas VMI · BDPI · Mapa Sonoro' (capturas de la nueva BDPI, Raymi, logos) + propuesta del asistente.
 import * as L from './engine/lib.js';
 import { DUR, WORDS, LOCAL } from './vo/timing.js';   // lo genera gen_vo.py (ElevenLabs): duración de cada escena y tiempo de cada palabra
@@ -78,7 +78,7 @@ const rest = (t, base = 0) => 0.03 * Math.sin(t * 3 + base);
 function avatar(K, x, y, r, p = 1) { const im = K.images[IMG.raymi]; if (p <= 0) return; const c = K.ctx; c.save(); c.translate(x, y); c.scale(p, p); c.fillStyle = ACC; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.clip(); if (im) { const w = r * 2.3, h = w * im.height / im.width; c.drawImage(im, -w / 2, -r * 0.95, w, h); } c.restore(); }
 // globo de diálogo blanco con borde rojo (como en la presentación del Ministerio)
 function bubbleBox(K, x, y, w, h, tailX, tailY, p) { if (p <= 0) return; const c = K.ctx; c.save(); c.translate(tailX, tailY); c.scale(p, p); c.translate(-tailX, -tailY); c.fillStyle = '#fff'; c.strokeStyle = ACC; c.lineWidth = 5; L.rrect(c, x, y, w, h, 34); c.fill(); c.stroke(); c.beginPath(); c.moveTo(tailX - 50, y + h - 2); c.lineTo(tailX, tailY); c.lineTo(tailX + 20, y + h - 2); c.fill(); c.beginPath(); c.moveTo(tailX - 50, y + h); c.lineTo(tailX, tailY); c.lineTo(tailX + 20, y + h); c.stroke(); c.fillStyle = '#fff'; c.fillRect(tailX - 46, y + h - 4, 62, 8); c.restore(); }
-const SEM = [[GREEN, 'Verde', 'Consulta automática', ['Información oficial,', 'respuesta inmediata.']], [AMBER, 'Amarillo', 'Con advertencia', ['Respondo y aviso cuando', 'hace falta interpretar.']], [RED, 'Rojo', 'Consulta especializada', ['La derivo a un', 'profesional.']]];
+const SEM = [[GREEN, 'Verde', 'Consulta automática', ['Información oficial,', 'respuesta inmediata.']], [AMBER, 'Amarillo', 'Con advertencia', ['Responderé y avisaré cuando', 'haga falta interpretar.']], [RED, 'Rojo', 'Consulta especializada', ['La derivaré a un', 'profesional.']]];
 const T4 = [T(3, 'verde', 3, { lead: 0.3 }), T(3, 'amarillo', 6.8, { lead: 0.3 }), T(3, 'rojo', 11.5, { lead: 0.3 })];
 
 export default {
@@ -89,8 +89,8 @@ export default {
     // 1 · HOOK — Raymi saluda; la barra de búsqueda de la nueva BDPI
     { type: 'story', dur: DUR[0], images: [IMG.foot, IMG.pattern, IMG.bar, IMG.raymi], say: '',
       render(K, s, h) {
-        const c = K.ctx; deco(K); logo(K, 0, 0, 48, A(s, 0.1, 0.6)); kicker(K, 'Asistente virtual de la BDPI', 112, 270, A(s, 0.3));
-        K.cue('title', 0.35); rise(K, A(s, 0.35, 0.8), () => rich(K, 'La BDPI\nya *responde.*', 110, 420, 140, { lh: 1.0, c: NAVY, em: ACC }), 44);
+        const c = K.ctx; deco(K); logo(K, 0, 0, 48, A(s, 0.1, 0.6)); kicker(K, 'Próximamente · Asistente virtual de la BDPI', 112, 270, A(s, 0.3));
+        K.cue('title', 0.35); rise(K, A(s, 0.35, 0.8), () => rich(K, 'La BDPI\n*responderá.*', 110, 420, 140, { lh: 1.0, c: NAVY, em: ACC }), 44);
         const tq = T(0, 'preguntas', 5.8, { lead: 0.2 }), bar = K.images[IMG.bar], bw = 940, bh = bar ? bw * bar.height / bar.width : 0, bp = A(s, 1.2, 0.7);
         rise(K, bp, () => { if (bar) c.drawImage(bar, 90, 630, bw, bh); const q = 'Escribe tu pregunta aquí…', tp = L.clamp((s.t - 3.4) / 1.6); K.cue('type', 3.4, { dur: 1.6 }); tx(K, q.slice(0, Math.ceil(q.length * tp)) + ((K.frame >> 3) % 2 && tp < 1 ? '|' : ''), 190, 630 + bh * 0.58, 34, { c: GRAY }); });
         const tH = T(0, 'hola', 0.1, { lead: 0.25 }), gp = A(s, tH, 0.5, L.E.back);
@@ -105,20 +105,20 @@ export default {
         [[IMG.i19, 'Búsquedas más ágiles', 'e intuitivas', 'busquedas'], [IMG.i20, 'Navegación sencilla', 'por categorías', 'navegacion'], [IMG.i21, 'Mapas interactivos con', 'acceso visual al territorio', 'mapas']].forEach(([ic, a1, a2, kw], i) => { const tk = T(1, kw, 3.5 + i * 1.6, { lead: 0.3 }), p = A(s, tk, 0.6), y = 360 + i * 140;
           rise(K, p, () => { card(K, 84, y, 600, 112, { r: 22, sh: 24 }); const im = K.images[ic]; if (im) c.drawImage(im, 104, y + 16, 80, 80); tx(K, a1, 206, y + 52, 30, { w: 'b', c: NAVY }); tx(K, a2, 206, y + 88, 24, { c: GRAY }); }); if (p > 0.05) K.cue('pop', tk); });
         const tn = T(1, 'nueva', 0.9, { lead: 0.3 }), X = 800, Y = 270, WW = 1040, sc = pic(K, K.images[IMG.home], X, Y, WW, 600, A(s, tn, 0.9));
-        const te = T(1, 'esquina', 10, { lead: 0.4 }); if (sc) { const cx = X + RAY[0] * sc, cy = Y + RAY[1] * sc; L.circleOn(c, cx, cy, 80 * sc * 1.6, 85 * sc * 1.6, L.clamp((s.t - te) / 0.9), ACC, { w: 6 }); const pp = A(s, te + 0.5, 0.5, L.E.back); if (pp > 0) { c.save(); c.translate(cx - 380, cy + 6); c.scale(pp, pp); pill(K, 'Raymi, en cada página', -150, -30, 26, { fill: ACC }); c.restore(); K.cue('pop', te); } }
+        const te = T(1, 'esquina', 10, { lead: 0.4 }); if (sc) { const cx = X + RAY[0] * sc, cy = Y + RAY[1] * sc; L.circleOn(c, cx, cy, 80 * sc * 1.6, 85 * sc * 1.6, L.clamp((s.t - te) / 0.9), ACC, { w: 6 }); const pp = A(s, te + 0.5, 0.5, L.E.back); if (pp > 0) { c.save(); c.translate(cx - 330, cy + 6); c.scale(pp, pp); pill(K, 'Raymi estará en cada página', -190, -30, 26, { fill: ACC }); c.restore(); K.cue('pop', te); } }
       },
       actor(t) { return { x: 420, y: 1090, h: 270, pose: { rot: rest(t) }, mood: 'happy' }; } },
 
     // 3 · CÓMO FUNCIONA — pregunta en lenguaje natural, respuesta con enlace, y el mapa que se abre
     { type: 'story', dur: DUR[2], trans: { type: 'pan', dur: 0.8 }, images: [IMG.foot, IMG.pattern, IMG.mapa, IMG.raymi], say: '',
       render(K, s, h) {
-        const c = K.ctx; deco(K); logo(K, 0, 0, 48); kicker(K, 'Cómo funciona', 116, 170, A(s, 0.2)); rise(K, A(s, 0.3, 0.7), () => ttl(K, 'Pregunta *como hablas*', 255, 72));
+        const c = K.ctx; deco(K); logo(K, 0, 0, 48); kicker(K, 'Cómo funciona', 116, 170, A(s, 0.2)); rise(K, A(s, 0.3, 0.7), () => ttl(K, 'Preguntarás *como hablas*', 255, 72));
         const cx = 84, cy = 300, cw = 880, ch = 520; rise(K, A(s, 0.5, 0.8), () => { card(K, cx, cy, cw, ch, { r: 28, sh: 50 }); c.save(); L.rrect(c, cx, cy, cw, 90, 28); c.clip(); c.fillStyle = ACC; c.fillRect(cx, cy, cw, 90); c.restore(); avatar(K, cx + 56, cy + 46, 34); tx(K, 'Raymi · Asistente de la BDPI', cx + 108, cy + 56, 28, { w: 'm', c: '#fff' }); c.fillStyle = '#7DF0B8'; c.beginPath(); c.arc(cx + cw - 50, cy + 45, 9, 0, 7); c.fill(); TAG(K, 'EJEMPLO ILUSTRATIVO', cx + cw - 76, cy + 52, 'right'); });
-        const q = '¿Dónde puedo consultar el mapa de pueblos indígenas?', tq = T(2, 'escribes', 1, { lead: 0.2 }), qp = L.clamp((s.t - tq) / 2.4), tB = T(2, 'busco', 5.4, { lead: 0.2 }), tA = T(2, 'respondo', 8.3, { lead: 0.2 });
+        const q = '¿Dónde puedo consultar el mapa de pueblos indígenas?', tq = T(2, 'escribiras', 1, { lead: 0.2 }), qp = L.clamp((s.t - tq) / 2.4), tB = T(2, 'buscare', 5.4, { lead: 0.2 }), tA = T(2, 'respondere', 8.3, { lead: 0.2 });
         if (s.t > tq - 0.1) { K.cue('type', tq, { dur: 2.4 }); const bw = 640, bx = cx + cw - bw - 36, by = cy + 120; L.rrect(c, bx, by, bw, 110, 26); c.fillStyle = NAVY; c.fill(); c.save(); c.font = FONT(K, 'm', 28); let ln = '', lines = []; q.slice(0, Math.ceil(q.length * qp)).split(' ').forEach(w => { if (c.measureText(ln + w).width > bw - 56) { lines.push(ln); ln = ''; } ln += w + ' '; }); lines.push(ln); c.restore(); lines.slice(0, 2).forEach((l, i) => tx(K, l, bx + 28, by + 46 + i * 40, 28, { w: 'm', c: '#fff' })); }
         if (s.t > tB && s.t < tA) { const by = cy + 260; L.rrect(c, cx + 36, by, 150, 66, 33); c.fillStyle = '#EFEBE3'; c.fill(); for (let i = 0; i < 3; i++) { c.fillStyle = MUTED; c.globalAlpha = 0.4 + 0.6 * Math.max(0, Math.sin(s.t * 8 - i)); c.beginPath(); c.arc(cx + 76 + i * 32, by + 33, 8, 0, 7); c.fill(); c.globalAlpha = 1; } }
         rise(K, A(s, tA, 0.7), () => { const by = cy + 250; L.rrect(c, cx + 36, by, 700, 130, 26); c.fillStyle = '#EFEBE3'; c.fill(); tx(K, 'Puedes consultarlo en «Mapas interactivos»', cx + 64, by + 52, 27, { w: 'm' }); tx(K, 'de la BDPI. Aquí tienes el enlace.', cx + 64, by + 90, 27, { w: 'm' }); tx(K, 'Fuente: BDPI · información en actualización permanente', cx + 64, by + 118, 17, { c: MUTED }); K.cue('pop', tA); });
-        const tm = T(2, 'mapa', 11.4, { n: 1, lead: 0.5 });
+        const tm = T(2, 'mapa', 11.4, { lead: 0.5 });
         [['Ver fuente', T(2, 'fuente', 9.6, { lead: 0.3 })], ['Abrir ficha', T(2, 'ficha', 10.6, { lead: 0.3 })], ['Ver mapa', tm]].forEach(([b, tk], i) => { const p = A(s, tk, 0.5, L.E.back); if (p > 0) { const x0 = cx + 36 + i * 190, y0 = cy + 410, hot = i === 2 && s.t > tm + 0.3; c.save(); c.translate(x0 + 80, y0 + 30); c.scale(p, p); c.translate(-(x0 + 80), -(y0 + 30)); pill(K, b, x0, y0, 24, { fill: hot ? ACC : '#fff', c: hot ? '#fff' : ACC, stroke: ACC }); c.restore(); K.cue('pop', tk); } });
         const tn = T(2, 'enlace', 9.1, { lead: 0.2 }); pic(K, K.images[IMG.mapa], 1010, 320, 830, 520, A(s, tm - 0.4, 0.9), { dy: 0 });
       },
@@ -156,8 +156,8 @@ export default {
     // 6 · CONOCIMIENTO — biblioteca + panel de gestión
     { type: 'story', dur: DUR[5], trans: { type: 'pan', dur: 0.8 }, images: [IMG.foot, IMG.pattern, IMG.raymi], say: '',
       render(K, s, h) {
-        const c = K.ctx; deco(K); logo(K, 0, 0, 48); rise(K, A(s, 0.2, 0.7), () => ttl(K, 'Cada respuesta validada\n*se queda*', 200, 66));
-        const tV = T(5, 'valida', 1.6, { lead: 0.4 }), tPn = T(5, 'panel', 5.2, { lead: 0.3 });
+        const c = K.ctx; deco(K); logo(K, 0, 0, 48); rise(K, A(s, 0.2, 0.7), () => ttl(K, 'Cada respuesta validada\n*se guardará*', 200, 66));
+        const tV = T(5, 'validen', 1.6, { lead: 0.4 }), tPn = T(5, 'panel', 5.2, { lead: 0.3 });
         rise(K, A(s, 0.8, 0.6), () => tx(K, 'BIBLIOTECA DE CONOCIMIENTO', 112, 390, 20, { w: 'm', c: ACC, ls: 3 }));
         ['Pregunta frecuente', 'Respuesta validada', 'Fuente institucional', 'Fecha de validación', 'Equipo responsable'].forEach((a, i) => { const p = A(s, tV + i * 0.3, 0.5); rise(K, p, () => { card(K, 110, 420 + i * 82, 700, 68, { r: 18, sh: 18 }); c.fillStyle = ACC; c.beginPath(); c.arc(150, 454 + i * 82, 10, 0, 7); c.fill(); tx(K, a, 182, 464 + i * 82, 28, { w: 'm', c: NAVY }); }, 20); });
         const ap = A(s, T(5, 'conocimiento', 3.7, { lead: 0.1 }), 0.6); if (ap > 0) { c.save(); c.strokeStyle = ACC; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(850, 640); c.lineTo(850 + 70 * ap, 640); c.stroke(); if (ap > 0.9) { c.beginPath(); c.moveTo(912, 624); c.lineTo(930, 640); c.lineTo(912, 656); c.stroke(); } c.restore(); }
@@ -184,10 +184,10 @@ export default {
     // 8 · CIERRE
     { type: 'story', dur: DUR[7], trans: { type: 'iris', x: 0.8, y: 0.85, dur: 0.9 }, images: [IMG.foot, IMG.pattern, IMG.raymi], say: '',
       render(K, s, h) {
-        const c = K.ctx; deco(K); logo(K, 0, 0, 48); kicker(K, 'Ya disponible en la nueva BDPI', 116, 250, A(s, 0.3));
+        const c = K.ctx; deco(K); logo(K, 0, 0, 48); kicker(K, 'Próximamente en la nueva BDPI', 116, 250, A(s, 0.3));
         rise(K, A(s, 0.4, 0.9), () => rich(K, 'Una BDPI más\n*cercana, accesible*\ne *inteligente*', 110, 380, 92, { lh: 1.04, c: NAVY, em: ACC }), 40);
         rise(K, A(s, T(7, 'asistente', 4.5, { lead: 0.2 }), 0.7), () => { tx(K, 'Democratizar el acceso a la información oficial', 114, 700, 30, { c: GRAY }); tx(K, 'de los pueblos indígenas u originarios.', 114, 742, 30, { c: GRAY }); });
-        const tI = T(7, 'preguntame', 9.4, { lead: 0.2 }), bp = A(s, tI, 0.7, L.E.back); if (bp > 0) { K.cue('impact', tI); c.save(); c.translate(430, 835); c.scale(bp, bp); c.translate(-430, -835); L.rrect(c, 110, 785, 640, 100, 50); c.fillStyle = ACC; c.fill(); tx(K, 'Pregúntale a Raymi', 430, 850, 42, { w: 'b', c: '#fff', a: 'center' }); c.restore(); }
+        const tI = T(7, 'preguntame', 9.4, { lead: 0.2 }), bp = A(s, tI, 0.7, L.E.back); if (bp > 0) { K.cue('impact', tI); c.save(); c.translate(430, 835); c.scale(bp, bp); c.translate(-430, -835); L.rrect(c, 110, 785, 640, 100, 50); c.fillStyle = ACC; c.fill(); tx(K, 'Muy pronto: pregúntale a Raymi', 430, 850, 38, { w: 'b', c: '#fff', a: 'center' }); c.restore(); }
         const gp = A(s, tI, 0.5, L.E.back); if (gp > 0) { bubbleBox(K, 1000, 110, 560, 150, 1480, 420, gp); c.save(); c.globalAlpha = L.clamp(gp * 1.4); tx(K, '¡Pregúntame lo que quieras!', 1280, 205, 36, { w: 'b', c: ACC, a: 'center' }); c.restore(); }
       },
       actor(t) { return { x: 1540, y: 1090, h: 720, pose: { rot: t > 1 ? rest(t * 1.6) : 0 }, mood: 'happy' }; } },

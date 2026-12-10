@@ -2,15 +2,24 @@
   "voice": "cjVigY5qzO86Huf0OWal",
   "voice_name": "Eric (voz gratuita de ElevenLabs, multilingüe)",
   "model": "eleven_multilingual_v2",
-  "tr": [0, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.9],
+  "tr": [
+    0,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.8,
+    0.9
+  ],
   "scenes": [
-    "¡Hola! Soy Raymi, el asistente virtual de la BDPI. Ya estoy disponible en la nueva página, para responder tus preguntas.",
-    "La nueva BDPI es más visual e intuitiva: búsquedas más ágiles, navegación sencilla, y mapas interactivos. Y en cada página me encuentras en la esquina, listo para ayudarte.",
-    "Solo escribes tu pregunta, con tus propias palabras, sin conocer términos técnicos. Yo busco en las fuentes oficiales de la BDPI, y te respondo con el enlace a la fuente, la ficha, o el mapa.",
-    "Respondo según el tipo de consulta. Verde: información oficial, respuesta inmediata. Amarillo: respondo con una advertencia, cuando hace falta interpretar. Rojo: consulta especializada, que derivo a un profesional.",
-    "Cuando una consulta requiere atención especializada, la derivo al equipo correspondiente: geográfico, cuantitativo, cualitativo o especializado. Y queda registrada en un ticket, para que ninguna se pierda.",
-    "Lo que los especialistas validan se guarda en una biblioteca de conocimiento. Y un panel de gestión muestra qué consulta la gente, y qué información conviene actualizar.",
-    "Estoy pensado para todos los públicos: la ciudadanía en general, estudiantes e investigadores, gobiernos regionales y locales, entidades públicas y privadas, y organizaciones representativas de pueblos indígenas.",
-    "Una BDPI más cercana, accesible e inteligente. Un asistente que democratiza el acceso a la información oficial de los pueblos indígenas. Pregúntame lo que quieras."
+    "¡Hola! Soy Raymi, el asistente virtual de la BDPI. Muy pronto estaré disponible en la nueva página, para responder tus preguntas.",
+    "La nueva BDPI es más visual e intuitiva: búsquedas más ágiles, navegación sencilla, y mapas interactivos. Y en cada página me encontrarás en la esquina, listo para ayudarte.",
+    "Solo escribirás tu pregunta, con tus propias palabras, sin conocer términos técnicos. Yo buscaré en las fuentes oficiales de la BDPI, y te responderé con el enlace a la fuente, la ficha, o el mapa.",
+    "Responderé según el tipo de consulta. Verde: información oficial, respuesta inmediata. Amarillo: responderé con una advertencia, cuando haga falta interpretar. Rojo: consulta especializada, que derivaré a un profesional.",
+    "Cuando una consulta requiera atención especializada, la derivaré al equipo correspondiente: geográfico, cuantitativo, cualitativo o especializado. Y quedará registrada en un ticket, para que ninguna se pierda.",
+    "Lo que los especialistas validen se guardará en una biblioteca de conocimiento. Y un panel de gestión mostrará qué consulta la gente, y qué información conviene actualizar.",
+    "Estaré pensado para todos los públicos: la ciudadanía en general, estudiantes e investigadores, gobiernos regionales y locales, entidades públicas y privadas, y organizaciones representativas de pueblos indígenas.",
+    "Una BDPI más cercana, accesible e inteligente. Un asistente que democratizará el acceso a la información oficial de los pueblos indígenas. Muy pronto, pregúntame lo que quieras."
   ]
 }
