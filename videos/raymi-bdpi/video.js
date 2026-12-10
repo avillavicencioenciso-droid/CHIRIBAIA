@@ -6,7 +6,7 @@ import { DUR, WORDS, LOCAL } from './vo/timing.js';   // lo genera gen_vo.py (El
 const W = 1920, H = 1080;
 const INK = '#1B2433', ACC = '#E30000', NAVY = '#233E7B', TEAL = '#00B983', DARK = '#2A2E33', GRAY = '#5A6275', MUTED = '#8D93A1', LINE = '#DDD8CE', CREAM = '#F2EFE9';
 const GREEN = '#00A878', AMBER = '#F2A900', RED = '#E30000';
-const IMG = { foot: 'assets/footer-mc.png', pattern: 'assets/pattern.png', home: 'assets/ref/bdpi-nueva-home.png', mapa: 'assets/ref/bdpi-nueva-mapa.png', raymi: 'assets/raymi.png', bar: 'assets/searchbar.png', i19: 'assets/icon-19.png', i20: 'assets/icon-20.png', i21: 'assets/icon-21.png', i22: 'assets/icon-22.png', i29: 'assets/icon-29.png', i30: 'assets/icon-30.png', i31: 'assets/icon-31.png', i32: 'assets/icon-32.png', i33: 'assets/icon-33.png' };
+const IMG = { foot: 'assets/footer-mc.png', pattern: 'assets/pattern.png', home: 'assets/ref/bdpi-nueva-home.png', mapa: 'assets/ref/bdpi-nueva-mapa.png', raymi: 'assets/raymi.png', gracias: 'assets/gracias.png', bar: 'assets/searchbar.png', i19: 'assets/icon-19.png', i20: 'assets/icon-20.png', i21: 'assets/icon-21.png', i22: 'assets/icon-22.png', i29: 'assets/icon-29.png', i30: 'assets/icon-30.png', i31: 'assets/icon-31.png', i32: 'assets/icon-32.png', i33: 'assets/icon-33.png' };
 
 // ---------- helpers ----------
 const FONT = (K, w, sz) => w === 'b' ? K.S.type.semi(sz) : w === 'm' ? K.S.type.bodyEm(sz) : w === 'l' ? K.S.type.display(sz) : K.S.type.body(sz);
@@ -191,6 +191,11 @@ export default {
         const gp = A(s, tI, 0.5, L.E.back); if (gp > 0) { bubbleBox(K, 1000, 110, 560, 150, 1480, 420, gp); c.save(); c.globalAlpha = L.clamp(gp * 1.4); tx(K, '¡Pregúntame lo que quieras!', 1280, 205, 36, { w: 'b', c: ACC, a: 'center' }); c.restore(); }
       },
       actor(t) { return { x: 1540, y: 1090, h: 720, pose: { rot: t > 1 ? rest(t * 1.6) : 0 }, mood: 'happy' }; } },
+
+    // 9 · DIAPOSITIVA FINAL de la presentación del Ministerio: logos y gracias en lenguas originarias (sin voz)
+    { type: 'story', dur: 6.5, trans: { type: 'fade', dur: 1.0 }, images: [IMG.gracias], say: '',
+      render(K, s, h) { const c = K.ctx, im = K.images[IMG.gracias]; c.fillStyle = '#F4F4F4'; c.fillRect(0, 0, W, H); if (!im) return; const z = 1 + 0.03 * L.clamp(s.t / 6.5); c.save(); c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2, -H / 2); c.drawImage(im, 0, 0, W, H); c.restore(); },
+      actor(t) { return { hide: t > 1.0, x: 1540, y: 1300, h: 720, mood: 'happy' }; } },
   ],
 };
 // posición del botón de Raymi en la captura de la nueva BDPI (px de la imagen 1920×1080)
